@@ -112,10 +112,10 @@ final class PrintRouterTest extends TestCase
 
     private function fakeDriver(string $name, PrintResult $return): PrintDriverInterface
     {
-        return new readonly class($name, $return) implements PrintDriverInterface {
+        return new class($name, $return) implements PrintDriverInterface {
             public function __construct(
-                private string $driverName,
-                private PrintResult $response,
+                private readonly string $driverName,
+                private readonly PrintResult $response,
             ) {
             }
 
